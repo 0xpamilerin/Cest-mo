@@ -9,7 +9,7 @@ const WHATSAPP = '2348123873565';
 // ⚡ UPDATE THIS after deploying to Netlify (or any host).
 // This is the ONLY line you need to change for WhatsApp link previews to work.
 // Example: 'https://cestmo.netlify.app'
-const SITE_URL = 'https://cestmo.netlify.app';
+const SITE_URL = 'https://cest-mo.netlify.app';
 
 // Sync the Open Graph meta tags in <head> with SITE_URL
 function syncOgTags() {
