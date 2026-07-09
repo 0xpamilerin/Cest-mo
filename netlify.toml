@@ -1,0 +1,14 @@
+[build]
+  # The command Netlify will run to compile your Tailwind CSS
+  command = "npm run build:css"
+  
+  # The directory Netlify will serve to the web (the root directory in this case)
+  publish = "."
+
+# Optional but recommended: Basic security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"

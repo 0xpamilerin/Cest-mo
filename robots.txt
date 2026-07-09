@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap would go here when one is generated
+# Sitemap: https://cestmo.netlify.app/sitemap.xml

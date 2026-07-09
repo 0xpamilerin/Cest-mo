@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C'est Mo</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="description" content="C'est Mo is a bespoke Nigerian fashion brand crafting premium Ankara, Bubu, and co-ord sets — all made-to-measure. Order custom pieces or book a private fitting." />
+  <meta name="keywords" content="Ankara, Bubu, Nigerian fashion, bespoke, made-to-measure, Lagos fashion, African fashion" />
+
+  <!-- ═══════════════════════════════════════════════════════════
+       OPEN GRAPH — WhatsApp / Social Media Link Preview
+       ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Primary OG -->
+  <meta property="og:type"         content="website" />
+  <meta property="og:site_name"    content="C'est Mo" />
+  <meta property="og:locale"       content="en_NG" />
+  <meta property="og:title"        content="C'est Mo — Bespoke African Fashion House" />
+  <meta property="og:description"  content="Custom-made Ankara, Bubu, 2-Piece sets, Unisex Shirts & more. All made-to-measure. Based in Lagos, Nigeria. Order custom pieces or book a private fitting." />
+
+  <!-- WhatsApp reads og:image for the link preview card -->
+  <!-- URL below is updated automatically from SITE_URL in script.js via JS; static fallback here -->
+  <meta id="og-url"   property="og:url"          content="https://cestmo.netlify.app/" />
+  <meta id="og-img"   property="og:image"         content="https://cestmo.netlify.app/assets/images/hero_brand.webp" />
+  <meta              property="og:image:type"     content="image/png" />
+  <meta              property="og:image:width"    content="1200" />
+  <meta              property="og:image:height"   content="630" />
+  <meta              property="og:image:alt"      content="C'est Mo — Bespoke African Fashion, Lagos Nigeria" />
+
+  <!-- Twitter Card (WhatsApp also reads these as fallback) -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="C'est Mo — Bespoke African Fashion House" />
+  <meta name="twitter:description" content="Custom Ankara, Bubu, Co-ord Sets & more — made-to-measure in Lagos, Nigeria." />
+  <meta id="tw-img" name="twitter:image" content="https://cestmo.netlify.app/assets/images/hero_brand.webp" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- ====================================================
+       NAVIGATION
+  ===================================================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10 h-[68px] flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#" class="font-display text-[1.6rem] tracking-[0.35em] text-gold font-light select-none">
+        C'EST MO
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#collections" class="text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-gold transition-colors duration-300">Collections</a>
+        <a href="#fitting"     class="text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-gold transition-colors duration-300">Book a Fitting</a>
+        <a href="#about"       class="text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-gold transition-colors duration-300">About</a>
+        <select id="currency-select" onchange="changeCurrency(this.value)" class="bg-transparent border-none text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-gold cursor-pointer outline-none">
+          <option value="NGN" class="bg-[#111]">₦ NGN</option>
+          <option value="USD" class="bg-[#111]">$ USD</option>
+          <option value="GBP" class="bg-[#111]">£ GBP</option>
+        </select>
+        <button onclick="openFittingModal()"
+          class="px-6 py-2 border border-gold/50 text-gold text-[11px] uppercase tracking-[0.2em] hover:bg-gold hover:text-black transition-all duration-300 animate-pulse-glow">
+          Book Now
+        </button>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button id="mob-btn" class="md:hidden text-white/60 hover:text-gold transition-colors p-1" aria-label="Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="mob-icon-open"  stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/>
+          <path id="mob-icon-close" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" class="hidden"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mob-menu" class="hidden md:hidden bg-[#0c0c0c] border-t border-white/5">
+      <div class="px-6 py-5 flex flex-col gap-1">
+        <a href="#collections" onclick="closeMobMenu()" class="py-3 text-[13px] uppercase tracking-widest text-white/50 hover:text-gold border-b border-white/5">Collections</a>
+        <a href="#fitting"     onclick="closeMobMenu()" class="py-3 text-[13px] uppercase tracking-widest text-white/50 hover:text-gold border-b border-white/5">Book a Fitting</a>
+        <a href="#about"       onclick="closeMobMenu()" class="py-3 text-[13px] uppercase tracking-widest text-white/50 hover:text-gold">About</a>
+        <button onclick="openFittingModal(); closeMobMenu();"
+          class="mt-4 w-full py-3 bg-gold text-black text-[11px] uppercase tracking-[0.3em] font-medium">
+          Book a Fitting
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ====================================================
+       HERO SECTION
+  ===================================================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+
+    <!-- Background Video -->
+    <div class="absolute inset-0 z-0">
+      <video autoplay loop muted playsinline class="w-full h-full object-cover object-center opacity-70">
+        <!-- High quality fashion runway placeholder video -->
+        <source src="https://player.vimeo.com/external/494254713.sd.mp4?s=d4f26db99684b0d0c3563914e7a2b950b7301d01&profile_id=164&oauth2_token_id=57447761" type="video/mp4" />
+      </video>
+      <!-- Overlays -->
+      <div class="absolute inset-0 bg-gradient-to-b from-[#080808]/50 via-[#080808]/20 to-[#080808]"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-[#080808]/40 via-transparent to-[#080808]/30"></div>
+    </div>
+
+    <!-- Fallback bg -->
+    <div class="absolute inset-0 z-[-1]" style="background: radial-gradient(ellipse at 60% 50%, #1a1208 0%, #080808 70%);"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+      <p class="text-[11px] uppercase tracking-[0.6em] text-gold/60 mb-8 animate-fade-up" style="animation-delay:0.1s">
+        Bespoke Fashion House &nbsp;·&nbsp; Made-to-Measure
+      </p>
+
+      <h1 class="font-display font-light leading-none mb-6"
+        style="font-size:clamp(4.5rem,13vw,10.5rem);">
+        <em class="hero-gradient not-italic">C'est Mo</em>
+      </h1>
+
+      <div class="gold-line w-28 mx-auto my-8"></div>
+
+      <p class="text-white/45 font-light tracking-wide leading-relaxed max-w-xl mx-auto mb-12"
+        style="font-size:clamp(0.95rem,2vw,1.15rem);">
+        Where African heritage meets couture craftsmanship.
+        Every piece is made for <em class="text-gold/70 not-italic">you</em>.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#collections"
+          class="px-10 py-4 bg-gold text-black text-[11px] uppercase tracking-[0.35em] font-medium hover:bg-gold-light transition-all duration-300 hover:shadow-[0_0_35px_rgba(201,169,110,0.35)]">
+          Explore Collection
+        </a>
+        <button onclick="openFittingModal()"
+          class="px-10 py-4 border border-white/20 text-white/60 text-[11px] uppercase tracking-[0.25em] hover:border-gold hover:text-gold transition-all duration-300">
+          Book a Fitting
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/25">
+      <span class="text-[9px] uppercase tracking-[0.4em]">Scroll</span>
+      <div class="w-px h-14 bg-gradient-to-b from-gold/50 to-transparent animate-pulse"></div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       COLLECTIONS SECTION
+  ===================================================== -->
+  <section id="collections" class="pt-24 pb-32 px-5 max-w-7xl mx-auto">
+
+    <!-- Header -->
+    <div class="text-center mb-16">
+      <p class="text-[11px] uppercase tracking-[0.5em] text-gold/55 mb-4">Our Catalogue</p>
+      <h2 class="font-display font-light text-white/90" style="font-size:clamp(2.5rem,6vw,4rem);">The Collection</h2>
+      <div class="gold-line w-16 mx-auto mt-5"></div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-14">
+      <button data-category="all"        class="cat-btn active flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50">All</button>
+      <button data-category="ankara"     class="cat-btn flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50 hover:border-gold hover:text-gold">Ankara</button>
+      <button data-category="baggy"      class="cat-btn flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50 hover:border-gold hover:text-gold">Ankara Baggy Pants</button>
+      <button data-category="twopiece"   class="cat-btn flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50 hover:border-gold hover:text-gold">2 Piece</button>
+      <button data-category="shirts"     class="cat-btn flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50 hover:border-gold hover:text-gold">Unisex Shirts</button>
+      <button data-category="bubu"       class="cat-btn flex-shrink-0 px-5 py-2 border border-white/15 text-[10px] uppercase tracking-[0.25em] text-white/50 hover:border-gold hover:text-gold">Bubu</button>
+    </div>
+
+    <!-- Gender Filter -->
+    <div class="flex items-center justify-center gap-6 pb-10">
+      <button data-gender="all"    class="gender-btn active text-[9px] uppercase tracking-[0.3em] text-gold border-b border-gold pb-1 transition-all">All Styles</button>
+      <button data-gender="Women"  class="gender-btn text-[9px] uppercase tracking-[0.3em] text-white/40 hover:text-gold pb-1 transition-all">Women</button>
+      <button data-gender="Men"    class="gender-btn text-[9px] uppercase tracking-[0.3em] text-white/40 hover:text-gold pb-1 transition-all">Men</button>
+      <button data-gender="Unisex" class="gender-btn text-[9px] uppercase tracking-[0.3em] text-white/40 hover:text-gold pb-1 transition-all">Unisex</button>
+    </div>
+
+    <!-- Grid -->
+    <div id="catalogue-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+      <!-- Injected by JS -->
+    </div>
+
+    <!-- Empty state -->
+    <div id="grid-empty" class="hidden text-center py-20">
+      <p class="font-display text-4xl text-white/20 mb-2">No items yet</p>
+      <p class="text-white/25 text-sm">Check back soon</p>
+    </div>
+
+    <!-- Load More Button -->
+    <div id="load-more-container" class="hidden text-center mt-16">
+      <button onclick="loadMoreItems()" class="inline-flex items-center gap-3 px-8 py-4 border border-gold/40 text-gold text-[11px] uppercase tracking-[0.3em] font-medium hover:bg-gold hover:text-black transition-all duration-300">
+        Load More Designs
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+    </div>
+
+  </section>
+
+
+  <!-- ====================================================
+       BOOK A FITTING SECTION
+  ===================================================== -->
+  <section id="fitting" class="py-32 fitting-section">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+
+      <p class="text-[11px] uppercase tracking-[0.5em] text-gold/55 mb-6">Private Appointments</p>
+      <h2 class="font-display font-light italic text-white/90 mb-8" style="font-size:clamp(2.5rem,7vw,5.5rem);">
+        Book a Fitting
+      </h2>
+      <p class="text-white/40 max-w-lg mx-auto leading-relaxed mb-14 text-[15px]">
+        Experience the C'est Mo difference in person. Book a private one-on-one session and let our designer create something truly made for you.
+      </p>
+
+      <div class="gold-line w-20 mx-auto mb-14"></div>
+
+      <!-- Feature cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14 text-left">
+        <div class="p-7 border border-white/5 hover:border-gold/20 transition-colors duration-300 group">
+          <div class="text-gold text-3xl mb-4 group-hover:scale-110 transition-transform inline-block">◈</div>
+          <h3 class="font-display text-xl text-white/80 mb-3">Made-to-Measure</h3>
+          <p class="text-[13px] text-white/35 leading-relaxed">Every garment cut to your exact measurements — no compromises, no alterations needed.</p>
+        </div>
+        <div class="p-7 border border-white/5 hover:border-gold/20 transition-colors duration-300 group">
+          <div class="text-gold text-3xl mb-4 group-hover:scale-110 transition-transform inline-block">◈</div>
+          <h3 class="font-display text-xl text-white/80 mb-3">Private Session</h3>
+          <p class="text-[13px] text-white/35 leading-relaxed">A one-on-one consultation — unhurried, personal, entirely focused on you and your vision.</p>
+        </div>
+        <div class="p-7 border border-white/5 hover:border-gold/20 transition-colors duration-300 group">
+          <div class="text-gold text-3xl mb-4 group-hover:scale-110 transition-transform inline-block">◈</div>
+          <h3 class="font-display text-xl text-white/80 mb-3">Fabric Selection</h3>
+          <p class="text-[13px] text-white/35 leading-relaxed">Choose from curated Ankara prints, French lace, linen, and premium fabrics for your piece.</p>
+        </div>
+      </div>
+
+      <button onclick="openFittingModal()"
+        class="inline-flex items-center gap-3 px-12 py-5 bg-gold text-black text-[11px] uppercase tracking-[0.4em] font-medium hover:bg-gold-light transition-all duration-300 hover:shadow-[0_0_40px_rgba(201,169,110,0.28)] animate-pulse-glow">
+        Schedule My Fitting
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       ABOUT SECTION
+  ===================================================== -->
+  <section id="about" class="py-28 px-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 xl:gap-24 items-center">
+
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.5em] text-gold/55 mb-6">Our Story</p>
+        <h2 class="font-display font-light text-white/90 mb-8 leading-tight" style="font-size:clamp(2rem,5vw,3.5rem);">
+          Fashion born from<br/><em class="text-gold font-light">African roots</em>
+        </h2>
+        <div class="gold-line w-16 mb-8"></div>
+        <p class="text-white/45 leading-relaxed mb-5 text-[15px]">
+          C'est Mo — meaning <em class="text-gold/70 not-italic">"It's Me"</em> in French — is a declaration of identity. Every piece we create is a statement of who you are: bold, refined, and unapologetically yourself.
+        </p>
+        <p class="text-white/35 leading-relaxed mb-10 text-[15px]">
+          From vibrant Ankara prints to luxurious Bubu sets, we blend the richness of West African textile traditions with modern silhouettes to create wearable art, crafted to your exact measurements.
+        </p>
+        <button onclick="openFittingModal()"
+          class="text-[11px] uppercase tracking-[0.3em] text-gold border-b border-gold/40 pb-1 hover:border-gold transition-colors">
+          Book Your Fitting →
+        </button>
+      </div>
+
+      <div class="relative">
+        <div class="aspect-[3/4] bg-[#111] overflow-hidden">
+          <img src="assets/images/hero_brand.webp" alt="C'est Mo Story"
+            class="w-full h-full object-cover opacity-75 img-cover scale-[1.2]"
+            onerror="this.parentElement.style.background='linear-gradient(135deg,#1a1208,#0d0d0d)'; this.remove();" />
+        </div>
+        <div class="absolute -bottom-5 -right-5 w-36 h-36 border border-gold/15 pointer-events-none" aria-hidden="true"></div>
+        <div class="absolute -top-5 -left-5 w-24 h-24 border border-gold/10 pointer-events-none" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================
+       SHOWCASE SECTION
+  ===================================================== -->
+  <section id="showcase" class="py-24 px-5 max-w-7xl mx-auto border-t border-white/5">
+    <div class="text-center mb-16">
+      <p class="text-[11px] uppercase tracking-[0.5em] text-gold/55 mb-4">Client Diary</p>
+      <h2 class="font-display font-light text-white/90" style="font-size:clamp(2rem,5vw,3rem);">Spotted in C'est Mo</h2>
+      <div class="gold-line w-16 mx-auto mt-5"></div>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="aspect-[4/5] bg-[#111] overflow-hidden group">
+        <img src="assets/images/ankara_dress_front.png" alt="Client in C'est Mo" class="w-full h-full object-cover img-cover opacity-70 group-hover:opacity-100 transition-opacity" loading="lazy">
+      </div>
+      <div class="aspect-[4/5] bg-[#111] overflow-hidden group relative mt-0 md:mt-10">
+        <img src="assets/images/twopiece_women_front.png" alt="Client in C'est Mo" class="w-full h-full object-cover img-cover opacity-70 group-hover:opacity-100 transition-opacity" loading="lazy">
+      </div>
+      <div class="aspect-[4/5] bg-[#111] overflow-hidden group">
+        <img src="assets/images/bubu_luxury_front.png" alt="Client in C'est Mo" class="w-full h-full object-cover img-cover opacity-70 group-hover:opacity-100 transition-opacity" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FAQ SECTION
+  ===================================================== -->
+  <section id="faq" class="py-24 px-6 max-w-3xl mx-auto border-t border-white/5">
+    <div class="text-center mb-16">
+      <p class="text-[11px] uppercase tracking-[0.5em] text-gold/55 mb-4">Information</p>
+      <h2 class="font-display font-light text-white/90" style="font-size:clamp(2rem,5vw,3rem);">Frequently Asked</h2>
+      <div class="gold-line w-16 mx-auto mt-5"></div>
+    </div>
+
+    <div class="space-y-4">
+      <div class="border border-white/5 bg-[#111] p-5 cursor-pointer hover:border-white/15 transition-colors" onclick="toggleFaq(this)">
+        <div class="flex justify-between items-center text-white/80 hover:text-gold transition-colors">
+          <h3 class="text-[13px] uppercase tracking-widest font-medium">How long does a bespoke order take?</h3>
+          <span class="text-xl font-light transform transition-transform duration-300 faq-icon">+</span>
+        </div>
+        <div class="faq-content hidden pt-4 text-white/40 text-[14px] leading-relaxed">
+          Standard bespoke pieces take 2-3 weeks from the date of fabric selection and deposit. Bridal or highly intricate pieces may take 4-6 weeks. We will confirm your exact timeline during your consultation.
+        </div>
+      </div>
+      <div class="border border-white/5 bg-[#111] p-5 cursor-pointer hover:border-white/15 transition-colors" onclick="toggleFaq(this)">
+        <div class="flex justify-between items-center text-white/80 hover:text-gold transition-colors">
+          <h3 class="text-[13px] uppercase tracking-widest font-medium">Do you require a deposit?</h3>
+          <span class="text-xl font-light transform transition-transform duration-300 faq-icon">+</span>
+        </div>
+        <div class="faq-content hidden pt-4 text-white/40 text-[14px] leading-relaxed">
+          Yes, a 70% non-refundable deposit is required to commence work on any custom piece. The remaining 30% is due upon completion, prior to pickup or delivery.
+        </div>
+      </div>
+      <div class="border border-white/5 bg-[#111] p-5 cursor-pointer hover:border-white/15 transition-colors" onclick="toggleFaq(this)">
+        <div class="flex justify-between items-center text-white/80 hover:text-gold transition-colors">
+          <h3 class="text-[13px] uppercase tracking-widest font-medium">Do you ship internationally?</h3>
+          <span class="text-xl font-light transform transition-transform duration-300 faq-icon">+</span>
+        </div>
+        <div class="faq-content hidden pt-4 text-white/40 text-[14px] leading-relaxed">
+          Absolutely! We ship worldwide via DHL Express. International shipping rates and delivery times will be calculated and added to your final invoice.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================
+       FOOTER
+  ===================================================== -->
+  <footer class="border-t border-white/5 pt-16 pb-10 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+
+        <div>
+          <p class="font-display text-3xl text-gold tracking-[0.35em] font-light mb-4">C'EST MO</p>
+          <p class="text-white/30 text-[13px] leading-relaxed max-w-xs">Bespoke fashion crafted with care, culture, and couture. All pieces are made-to-measure.</p>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.35em] text-white/30 mb-6">Navigate</p>
+          <div class="flex flex-col gap-3">
+            <a href="#collections" class="text-[13px] text-white/40 hover:text-gold transition-colors">Collections</a>
+            <a href="#fitting"     class="text-[13px] text-white/40 hover:text-gold transition-colors">Book a Fitting</a>
+            <a href="#about"       class="text-[13px] text-white/40 hover:text-gold transition-colors">About</a>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.35em] text-white/30 mb-6">Connect</p>
+          <a href="https://wa.me/2348123873565" target="_blank" rel="noopener"
+            class="flex items-center gap-3 text-[13px] text-white/40 hover:text-gold transition-colors mb-3">
+            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Chat on WhatsApp
+          </a>
+          <p class="text-[12px] text-white/20">+234 812 387 3565</p>
+        </div>
+      </div>
+
+      <div class="gold-line mb-8"></div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-[11px] text-white/20">© 2025 C'est Mo. All rights reserved. All designs are made-to-measure.</p>
+        <p class="text-[11px] text-white/15">Crafted with ♥ in Lagos, Nigeria</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ====================================================
+       PRODUCT DETAIL MODAL
+  ===================================================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-[100] modal-bg bg-black/80"
+    role="dialog" aria-modal="true" aria-label="Product Detail">
+    <div class="h-full overflow-y-auto flex items-start lg:items-center justify-center p-3 lg:p-8">
+      <div class="relative bg-[#111111] w-full max-w-5xl animate-scale-in">
+
+        <!-- Close -->
+        <button onclick="closeModal('product-modal')" aria-label="Close"
+          class="absolute top-4 right-4 z-20 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/8 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <div class="flex flex-col lg:flex-row">
+
+          <!-- ── LEFT: Image Gallery ── -->
+          <div class="lg:w-[55%] flex flex-col bg-[#0d0d0d]">
+
+            <!-- Main Image -->
+            <div class="relative overflow-hidden" style="min-height:420px; flex:1;">
+              <img id="modal-main-image" src="" alt="Product view"
+                class="w-full h-full object-cover" style="min-height:420px;" />
+
+              <!-- View badge -->
+              <div id="modal-view-badge"
+                class="absolute top-4 left-4 bg-black/60 backdrop-blur-sm text-white/60 text-[9px] px-3 py-1 uppercase tracking-widest border border-white/10">
+                View 1
+              </div>
+
+              <!-- Arrow nav for multi-image -->
+              <button id="prev-btn" onclick="prevImage()" aria-label="Previous"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-black/50 backdrop-blur-sm text-white/70 hover:text-gold hover:bg-black/70 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+              </button>
+              <button id="next-btn" onclick="nextImage()" aria-label="Next"
+                class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center bg-black/50 backdrop-blur-sm text-white/70 hover:text-gold hover:bg-black/70 transition-all">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Thumbnails -->
+            <div id="modal-thumbnails"
+              class="flex gap-2 p-3 bg-[#0a0a0a] border-t border-white/5 overflow-x-auto no-scrollbar min-h-[88px]">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+          <!-- ── RIGHT: Item Details ── -->
+          <div class="lg:w-[45%] flex flex-col justify-between p-8 lg:p-10">
+            <div>
+              <!-- Category -->
+              <span id="modal-cat-label"
+                class="inline-block text-[10px] uppercase tracking-[0.35em] text-gold border border-gold/30 px-3 py-1 mb-6">
+                Ankara
+              </span>
+
+              <!-- Name -->
+              <h2 id="modal-item-name"
+                class="font-display font-light text-white/95 mb-6 leading-tight"
+                style="font-size:clamp(1.8rem,4vw,2.8rem);">
+                Item Name
+              </h2>
+
+              <div class="gold-line mb-6"></div>
+
+              <!-- Description -->
+              <p id="modal-item-desc"
+                class="text-white/45 text-[14px] leading-relaxed mb-8">
+              </p>
+
+              <!-- Price & Gender row -->
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] uppercase tracking-widest text-white/25">Starting From</span>
+                <span id="modal-price" class="font-display text-2xl text-gold">₦ 0</span>
+              </div>
+              <div class="flex items-center justify-between mb-8">
+                <span class="text-[10px] uppercase tracking-widest text-white/25">Quote on Request</span>
+                <span id="modal-gender" class="text-[10px] uppercase tracking-widest text-white/30 border border-white/10 px-3 py-1">Unisex</span>
+              </div>
+            </div>
+
+            <!-- CTAs -->
+            <div class="flex flex-col gap-3">
+              <button onclick="openOrderModal()"
+                class="w-full py-4 bg-gold text-black text-[11px] uppercase tracking-[0.3em] font-medium hover:bg-gold-light transition-all duration-300 hover:shadow-[0_0_25px_rgba(201,169,110,0.35)]">
+                Order This Piece
+              </button>
+              <button onclick="openFittingFromProduct()"
+                class="w-full py-4 border border-white/15 text-white/60 text-[11px] uppercase tracking-[0.2em] hover:border-gold hover:text-gold transition-all duration-300">
+                Book a Fitting Instead
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       ORDER MODAL
+  ===================================================== -->
+  <div id="order-modal" class="hidden fixed inset-0 z-[110] modal-bg bg-black/85"
+    role="dialog" aria-modal="true" aria-label="Place Order">
+    <div class="h-full overflow-y-auto flex items-start md:items-center justify-center p-4 md:p-8">
+      <div class="relative bg-[#111111] w-full max-w-2xl p-8 lg:p-12 animate-scale-in">
+
+        <!-- Close -->
+        <button onclick="closeModal('order-modal')" aria-label="Close"
+          class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/8 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Header -->
+        <div class="mb-8">
+          <!-- Item preview -->
+          <div class="flex items-center gap-4 mb-6 p-4 bg-[#0d0d0d] border border-white/5">
+            <img id="order-thumb" src="" alt=""
+              class="w-16 h-20 object-cover flex-shrink-0 bg-[#161616]" />
+            <div>
+              <p class="text-[10px] uppercase tracking-widest text-gold/55 mb-1">Your Selection</p>
+              <p id="order-item-name" class="font-display text-xl text-white/90 leading-tight"></p>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-[10px] uppercase tracking-[0.4em] text-gold/55">Custom Order</p>
+            <button type="button" onclick="openMeasurementGuide()" class="text-[10px] uppercase tracking-[0.2em] text-white/50 border-b border-white/20 hover:text-white hover:border-white transition-all pb-[2px]">
+              Size Guide 📏
+            </button>
+          </div>
+          <h3 class="font-display font-light text-white/90 text-3xl">Enter Your Measurements</h3>
+          <div class="gold-line w-12 mt-4"></div>
+        </div>
+
+        <!-- Form -->
+        <form id="order-form" onsubmit="submitOrder(event)" class="space-y-5" novalidate>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Full Name *</label>
+            <input name="fullName" required
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+              placeholder="Your full name" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Bust / Chest *</label>
+              <input name="bust" required inputmode="decimal"
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+                placeholder='e.g. 36"' />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Waist *</label>
+              <input name="waist" required inputmode="decimal"
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+                placeholder='e.g. 28"' />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Hips *</label>
+              <input name="hips" required inputmode="decimal"
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+                placeholder='e.g. 40"' />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Height *</label>
+              <input name="height" required
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+                placeholder="e.g. 5'6&quot;" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-3">Preferred Fabric *</label>
+            <input type="hidden" name="fabric" id="fabric-input" required />
+            <div class="grid grid-cols-4 sm:grid-cols-5 gap-3" id="fabric-picker">
+              <!-- Swatches (CSS patterns / images) -->
+              <div class="swatch w-12 h-12 rounded-full border-2 border-transparent cursor-pointer hover:scale-105 transition-transform" data-fabric="Vibrant Ankara" style="background-image: url('fabric_ankara_1783632983118.png'); background-size: cover;"></div>
+              <div class="swatch w-12 h-12 rounded-full border-2 border-transparent cursor-pointer hover:scale-105 transition-transform" data-fabric="Deep Green Silk" style="background-color: #1a4d33;"></div>
+              <div class="swatch w-12 h-12 rounded-full border-2 border-transparent cursor-pointer hover:scale-105 transition-transform" data-fabric="Burgundy Lace" style="background-color: #590a18; background-image: radial-gradient(#ffffff33 1px, transparent 1px); background-size: 4px 4px;"></div>
+              <div class="swatch w-12 h-12 rounded-full border-2 border-transparent cursor-pointer hover:scale-105 transition-transform" data-fabric="Cream Aso-Oke" style="background-color: #e8dcc5; background-image: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 20px);"></div>
+              <div class="swatch w-12 h-12 rounded-full border-2 border-transparent cursor-pointer hover:scale-105 transition-transform" data-fabric="Black Linen" style="background-color: #1a1a1a;"></div>
+            </div>
+            <p id="fabric-selection-text" class="text-[11px] text-white/40 mt-3 hidden">Selected: <span class="text-gold font-medium" id="fabric-name"></span></p>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Delivery Timeline *</label>
+            <select name="timeline" required
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/70 text-[14px] appearance-none cursor-pointer">
+              <option value="" class="bg-[#0d0d0d]">Select preferred timeline</option>
+              <option value="1–2 weeks (Rush)" class="bg-[#0d0d0d]">1 – 2 weeks (Rush)</option>
+              <option value="2–3 weeks (Standard)" class="bg-[#0d0d0d]">2 – 3 weeks (Standard)</option>
+              <option value="3–4 weeks (Relaxed)" class="bg-[#0d0d0d]">3 – 4 weeks (Relaxed)</option>
+              <option value="Flexible" class="bg-[#0d0d0d]">Flexible</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Special Notes / Customizations</label>
+            <textarea name="notes" rows="3"
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18 resize-none"
+              placeholder="Any specific instructions, modifications, or requests…"></textarea>
+          </div>
+
+          <div class="flex items-center gap-3 pt-2">
+            <input type="checkbox" id="save-profile" class="w-4 h-4 bg-[#0d0d0d] border-white/20 text-gold accent-gold rounded-sm cursor-pointer" />
+            <label for="save-profile" class="text-[12px] text-white/50 cursor-pointer select-none">Save these measurements for future orders</label>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 bg-[#25D366] text-white text-[11px] uppercase tracking-[0.3em] font-medium hover:bg-[#20ba5a] transition-all duration-300 flex items-center justify-center gap-3 mt-2">
+            <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Send Order via WhatsApp
+          </button>
+          <p class="text-center text-[11px] text-white/20">WhatsApp will open with your order pre-filled</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       FITTING MODAL
+  ===================================================== -->
+  <div id="fitting-modal" class="hidden fixed inset-0 z-[110] modal-bg bg-black/85"
+    role="dialog" aria-modal="true" aria-label="Book a Fitting">
+    <div class="h-full overflow-y-auto flex items-start md:items-center justify-center p-4 md:p-8">
+      <div class="relative bg-[#111111] w-full max-w-lg p-8 lg:p-12 animate-scale-in">
+
+        <!-- Close -->
+        <button onclick="closeModal('fitting-modal')" aria-label="Close"
+          class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/8 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <!-- Header -->
+        <div class="mb-8">
+          <p class="text-[10px] uppercase tracking-[0.4em] text-gold/55 mb-2">Private Appointment</p>
+          <h3 class="font-display font-light text-white/90 text-3xl">Book a Fitting</h3>
+          <div class="gold-line w-12 mt-4"></div>
+        </div>
+
+        <!-- Form -->
+        <form id="fitting-form" onsubmit="submitFitting(event)" class="space-y-5" novalidate>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Full Name *</label>
+            <input name="fName" required
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+              placeholder="Your full name" />
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Phone Number *</label>
+            <input name="fPhone" required type="tel"
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18"
+              placeholder="+234 …" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Preferred Date *</label>
+              <input name="fDate" required type="date"
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/70 text-[14px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">Preferred Time *</label>
+              <select name="fTime" required
+                class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/70 text-[14px] appearance-none cursor-pointer">
+                <option value="" class="bg-[#0d0d0d]">Select time</option>
+                <option value="9:00 AM"  class="bg-[#0d0d0d]">9:00 AM</option>
+                <option value="11:00 AM" class="bg-[#0d0d0d]">11:00 AM</option>
+                <option value="1:00 PM"  class="bg-[#0d0d0d]">1:00 PM</option>
+                <option value="3:00 PM"  class="bg-[#0d0d0d]">3:00 PM</option>
+                <option value="5:00 PM"  class="bg-[#0d0d0d]">5:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[10px] uppercase tracking-widest text-white/35 mb-2">What are you looking to create?</label>
+            <textarea name="fNotes" rows="3"
+              class="w-full bg-[#0d0d0d] border border-white/10 px-4 py-3 text-white/80 text-[14px] placeholder-white/18 resize-none"
+              placeholder="Tell us about your vision — event, style, fabric preferences…"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full py-4 bg-[#25D366] text-white text-[11px] uppercase tracking-[0.3em] font-medium hover:bg-[#20ba5a] transition-all duration-300 flex items-center justify-center gap-3 mt-2">
+            <svg class="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Book via WhatsApp
+          </button>
+          <p class="text-center text-[11px] text-white/20">WhatsApp will open with your booking details</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ====================================================
+       TOAST NOTIFICATION
+  ===================================================== -->
+  <div id="toast"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[200] flex items-start gap-3 bg-[#111] border border-gold/30 text-white/90 px-6 py-4 text-[13px] tracking-wide shadow-2xl rounded-none pointer-events-none max-w-sm w-[calc(100vw-2rem)]">
+    <svg class="w-4 h-4 text-[#25D366] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span id="toast-msg">Opening WhatsApp…</span>
+  </div>
+
+  <!-- ====================================================
+       MEASUREMENT GUIDE MODAL
+  ===================================================== -->
+  <div id="guide-modal" class="hidden fixed inset-0 z-[120] modal-bg bg-black/85"
+    role="dialog" aria-modal="true" aria-label="Measurement Guide">
+    <div class="h-full overflow-y-auto flex items-start md:items-center justify-center p-4 md:p-8">
+      <div class="relative bg-[#111111] w-full max-w-lg p-8 lg:p-12 animate-scale-in">
+        <button onclick="closeModal('guide-modal')" aria-label="Close"
+          class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-white/40 hover:text-white hover:bg-white/8 transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+
+        <h3 class="font-display font-light text-white/90 text-3xl mb-6">How to Measure</h3>
+        <div class="gold-line w-12 mb-8"></div>
+
+        <div class="space-y-6">
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-gold/10 text-gold flex items-center justify-center font-display flex-shrink-0">1</div>
+            <div>
+              <h4 class="text-white/80 uppercase tracking-widest text-[11px] font-medium mb-1">Bust / Chest</h4>
+              <p class="text-white/40 text-[13px] leading-relaxed">Measure under your arms, around the fullest part of your chest/bust. Keep the tape level across your back.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-gold/10 text-gold flex items-center justify-center font-display flex-shrink-0">2</div>
+            <div>
+              <h4 class="text-white/80 uppercase tracking-widest text-[11px] font-medium mb-1">Waist</h4>
+              <p class="text-white/40 text-[13px] leading-relaxed">Measure around your natural waistline, keeping the tape comfortably loose.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div class="w-8 h-8 rounded-full bg-gold/10 text-gold flex items-center justify-center font-display flex-shrink-0">3</div>
+            <div>
+              <h4 class="text-white/80 uppercase tracking-widest text-[11px] font-medium mb-1">Hips</h4>
+              <p class="text-white/40 text-[13px] leading-relaxed">Stand with your feet together and measure around the fullest part of your hips.</p>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="closeModal('guide-modal')" class="w-full mt-10 py-4 border border-gold/50 text-gold text-[11px] uppercase tracking-[0.2em] hover:bg-gold hover:text-black transition-all">
+          Got It
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

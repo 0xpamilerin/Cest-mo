@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#080808" rx="15"/>
+  <text x="50" y="62" font-family="'Times New Roman', serif" font-size="40" font-style="italic" fill="#C9A96E" text-anchor="middle" letter-spacing="2">CM</text>
+  <!-- Decorative faint borders -->
+  <rect x="8" y="8" width="84" height="84" fill="none" stroke="#C9A96E" stroke-width="1" opacity="0.3" rx="10"/>
+</svg>
