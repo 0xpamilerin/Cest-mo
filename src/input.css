@@ -17,6 +17,19 @@
   /* ============ TYPOGRAPHY ============ */
   .font-display { font-family: 'Cormorant Garamond', serif; }
 
+  /* ============ SLIDESHOW ============ */
+  .slideshow-image {
+    animation: slideFade 15s infinite ease-in-out;
+  }
+
+  @keyframes slideFade {
+    0% { opacity: 0; transform: scale(1); }
+    6.66% { opacity: 0.5; }
+    26.66% { opacity: 0.5; }
+    33.33% { opacity: 0; transform: scale(1.05); }
+    100% { opacity: 0; transform: scale(1.05); }
+  }
+
   /* ============ HERO GRADIENT TEXT ============ */
   .hero-gradient {
     background: linear-gradient(135deg, #E8D5A3 0%, #C9A96E 50%, #8B6914 100%);

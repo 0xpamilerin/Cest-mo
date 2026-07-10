@@ -152,7 +152,7 @@ const catalogue = [
     description:
       'Luxuriously wide and floor-sweeping, the Empress Bubu is hand-embellished with delicate embroidery along the neckline. Draped in premium French lace, this piece elevates traditional wear to haute couture.',
     images: [
-      'assets/images/bubu_luxury_front.webp',
+      'assets/images/bubu_realistic_front.webp',
       'assets/images/bubu_luxury_side.webp',
     ],
   },
@@ -178,6 +178,9 @@ let selectedItem   = null;
 let currentImgIdx  = 0;
 let currentPage    = 1;
 const itemsPerPage = 4; // Set to 4 to demonstrate the Load More button
+
+let currentLayout = 'grid'; // 'grid' or 'catalogue'
+let wishlist = JSON.parse(localStorage.getItem('cestMoWishlist') || '[]');
 
 // ── PRICING & CURRENCY ───────────────────────────────────────
 const exchangeRates = {
@@ -238,6 +241,7 @@ function renderCatalogue(cat = activeCategory, gen = activeGender, resetPage = t
   const visibleList = list.slice(0, currentPage * itemsPerPage);
 
   grid.innerHTML = '';
+  updateWishlistCounts();
 
   const loadMoreContainer = document.getElementById('load-more-container');
 
@@ -279,11 +283,10 @@ function buildCard(item, idx) {
   card.setAttribute('aria-label', `View ${item.name}`);
   card.tabIndex = 0;
 
-  const imgH = item.featured ? 'h-[440px]' : 'h-[340px]';
   const bg   = placeholderGradient(item.category);
 
   card.innerHTML = `
-    <div class="overflow-hidden ${imgH} relative" style="background:${bg};">
+    <div class="overflow-hidden aspect-[4/5] relative" style="background:${bg};">
       <img
         src="${item.images[0]}"
         alt="${item.name}"
@@ -292,52 +295,41 @@ function buildCard(item, idx) {
         onerror="this.style.display='none'"
       />
       <!-- hover overlay -->
-      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      
       <!-- category badge -->
       <div class="absolute top-4 left-4">
-        <span class="text-[9px] uppercase tracking-[0.25em] text-gold bg-black/65 backdrop-blur-sm px-3 py-[5px] border border-gold/20">
+        <span class="text-[9px] uppercase tracking-[0.25em] text-white/80 bg-black/40 backdrop-blur-md px-3 py-[5px]">
           ${item.label}
         </span>
       </div>
-      <!-- gender badge -->
-      <div class="absolute bottom-4 right-4">
-        <span class="text-[9px] uppercase tracking-widest text-white/50 bg-black/40 px-2 py-1 rounded-sm">
-          ${item.gender}
-        </span>
-      </div>
-      <!-- price badge -->
-      <div class="absolute bottom-4 left-4">
-        <span class="text-[11px] font-medium text-gold bg-black/65 backdrop-blur-sm px-2 py-1 border border-gold/10">
-          ${formatPrice(item.price)}
-        </span>
-      </div>
+
+      <!-- wishlist button -->
+      <button onclick="event.stopPropagation(); toggleWishlist(${item.id})" class="absolute top-4 right-4 text-white/50 hover:text-gold transition-colors z-20" aria-label="Wishlist">
+        <svg class="w-6 h-6 ${wishlist.includes(item.id) ? 'fill-gold text-gold' : ''} wishlist-icon-${item.id}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      </button>
+
       <!-- image count badge -->
       ${item.images.length > 1 ? `
-      <div class="absolute bottom-14 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        <span class="text-[9px] uppercase tracking-widest text-white/60 bg-black/60 px-2 py-1">
-          ${item.images.length} views
+      <div class="absolute bottom-4 right-4">
+        <span class="text-[9px] uppercase tracking-widest text-white/80 bg-black/40 backdrop-blur-md px-2 py-1">
+          ${item.images.length} VIEWS
         </span>
       </div>` : ''}
-      <div class="absolute bottom-0 left-0 right-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-400">
-        <button
-          onclick="event.stopPropagation(); openProductModal(${item.id})"
-          class="w-full py-3 bg-gold text-black text-[10px] uppercase tracking-[0.3em] font-medium hover:bg-gold-light transition-colors"
-        >
-          View Item
-        </button>
+      
+      <!-- CTA button on hover -->
+      <div class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 scale-95 group-hover:scale-100 pointer-events-none">
+        <span class="px-6 py-3 border border-white text-white text-[10px] uppercase tracking-[0.3em] backdrop-blur-sm pointer-events-auto hover:bg-white hover:text-black transition-colors duration-300" onclick="event.stopPropagation(); openProductModal(${item.id})">
+          Discover
+        </span>
       </div>
     </div>
-    <div class="p-4 bg-[#111111] border-t border-white/5">
-      <div class="flex items-start justify-between gap-2">
-        <div class="min-w-0">
-          <h3 class="font-display text-[1.15rem] text-white/90 leading-snug truncate">${item.name}</h3>
-          <p class="text-[10px] text-white/30 uppercase tracking-widest mt-[2px]">${item.label}</p>
-        </div>
-        <div class="text-right flex-shrink-0">
-          <p class="font-display text-sm text-gold">${formatPrice(item.price)}</p>
-          <p class="text-[9px] text-white/25 uppercase tracking-wider">Price</p>
-        </div>
-      </div>
+    <div class="pt-5 pb-2 flex flex-col items-center text-center gap-1">
+      <h3 class="font-display text-xl text-white/90 leading-snug">${item.name}</h3>
+      <p class="text-[10px] text-white/50 uppercase tracking-[0.2em] mb-1">${item.gender}</p>
+      <p class="font-sans text-[11px] text-gold tracking-widest">${formatPrice(item.price)}</p>
     </div>
   `;
 
@@ -637,12 +629,12 @@ function showModal(id) {
 
 function closeModal(id) {
   document.getElementById(id).classList.add('hidden');
-  const open = ['product-modal','order-modal','fitting-modal']
+  const open = ['product-modal','order-modal','fitting-modal','wishlist-modal']
     .some(mid => !document.getElementById(mid).classList.contains('hidden'));
   if (!open) document.body.classList.remove('overflow-hidden');
 }
 
-['product-modal','order-modal','fitting-modal'].forEach(id => {
+['product-modal','order-modal','fitting-modal','wishlist-modal'].forEach(id => {
   document.getElementById(id).addEventListener('click', (e) => {
     if (e.target.id === id) closeModal(id);
   });
@@ -650,7 +642,7 @@ function closeModal(id) {
 
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    ['product-modal','order-modal','fitting-modal'].forEach(id => {
+    ['product-modal','order-modal','fitting-modal','wishlist-modal'].forEach(id => {
       if (!document.getElementById(id).classList.contains('hidden')) closeModal(id);
     });
   }
@@ -785,6 +777,131 @@ function toggleFaq(el) {
 // ── MEASUREMENT GUIDE ────────────────────────────────────────
 function openMeasurementGuide() {
   showModal('guide-modal');
+}
+
+// ── LAYOUT TOGGLES ─────────────────────────────────────────────
+function setLayout(type) {
+  currentLayout = type;
+  const gridBtn = document.getElementById('layout-grid-btn');
+  const catBtn = document.getElementById('layout-cat-btn');
+
+  if (type === 'grid') {
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8';
+    gridBtn.classList.add('text-gold');
+    catBtn.classList.remove('text-gold');
+  } else {
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-y-24 gap-x-12';
+    catBtn.classList.add('text-gold');
+    gridBtn.classList.remove('text-gold');
+  }
+}
+
+// ── WISHLIST LOGIC ───────────────────────────────────────────
+function toggleWishlist(id) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(itemId => itemId !== id);
+  } else {
+    wishlist.push(id);
+  }
+  localStorage.setItem('cestMoWishlist', JSON.stringify(wishlist));
+  updateWishlistCounts();
+  
+  // Update icons on currently rendered cards
+  document.querySelectorAll(`.wishlist-icon-${id}`).forEach(icon => {
+    if (wishlist.includes(id)) {
+      icon.classList.add('fill-gold', 'text-gold');
+    } else {
+      icon.classList.remove('fill-gold', 'text-gold');
+    }
+  });
+
+  // If modal is open, re-render
+  if (!document.getElementById('wishlist-modal').classList.contains('hidden')) {
+    renderWishlist();
+  }
+}
+
+function updateWishlistCounts() {
+  const desk = document.getElementById('wishlist-count-desk');
+  const mob = document.getElementById('wishlist-count-mob');
+  const count = wishlist.length;
+  
+  [desk, mob].forEach(el => {
+    if (!el) return;
+    el.textContent = count;
+    if (count > 0) {
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+    } else {
+      el.classList.add('opacity-0');
+      el.classList.remove('opacity-100');
+    }
+  });
+}
+
+function openWishlistModal() {
+  closeMobMenu();
+  renderWishlist();
+  showModal('wishlist-modal');
+}
+
+function removeWishlistItem(id) {
+  toggleWishlist(id);
+}
+
+function renderWishlist() {
+  const container = document.getElementById('wishlist-container');
+  const emptyState = document.getElementById('wishlist-empty');
+  const checkoutBtn = document.getElementById('wishlist-checkout-btn');
+
+  container.innerHTML = '';
+
+  if (wishlist.length === 0) {
+    emptyState.classList.remove('hidden');
+    checkoutBtn.classList.add('hidden');
+    return;
+  }
+
+  emptyState.classList.add('hidden');
+  checkoutBtn.classList.remove('hidden');
+
+  const items = wishlist.map(id => catalogue.find(i => i.id === id)).filter(Boolean);
+  
+  items.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'flex items-center gap-4 bg-[#111] p-3 border border-white/5';
+    el.innerHTML = `
+      <div class="w-16 h-20 flex-shrink-0 bg-[#080808]">
+        <img src="${item.images[0]}" alt="${item.name}" class="w-full h-full object-cover" />
+      </div>
+      <div class="flex-grow min-w-0">
+        <h4 class="font-display text-white/90 text-lg truncate">${item.name}</h4>
+        <p class="text-[9px] uppercase tracking-widest text-gold">${formatPrice(item.price)}</p>
+      </div>
+      <button onclick="removeWishlistItem(${item.id})" class="text-white/30 hover:text-red-400 p-2 transition-colors" aria-label="Remove">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function sendWishlistToWhatsApp() {
+  if (wishlist.length === 0) return;
+  const items = wishlist.map(id => catalogue.find(i => i.id === id)).filter(Boolean);
+  
+  let msg = `🌟 *WISHLIST BOOKING — C'est Mo*\n\nI am interested in fitting for the following pieces:\n\n`;
+  
+  items.forEach((item, idx) => {
+    msg += `*${idx + 1}. ${item.name}*\n`;
+    msg += `— Price: ${formatPrice(item.price)}\n\n`;
+  });
+  
+  msg += `🔗 *View Catalogue:* ${SITE_URL || window.location.origin}\n✨ Via C'est Mo Wishlist`;
+  
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  closeModal('wishlist-modal');
+  showToast('Opening WhatsApp with your wishlist 🎉');
 }
 
 // ── INIT ─────────────────────────────────────────────────────
