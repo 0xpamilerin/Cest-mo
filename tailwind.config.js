@@ -16,23 +16,23 @@ module.exports = {
         sans:    ['Inter', 'sans-serif'],
       },
       animation: {
-        'fade-up':    'fadeUp 0.7s ease-out forwards',
-        'scale-in':   'scaleIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards',
-        'pulse-glow': 'pulseGlow 2.5s ease-in-out infinite',
+        'fade-up':    'fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'fade-in':    'fadeIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'scale-in':   'scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards',
         'shimmer':    'shimmer 1.8s linear infinite',
       },
       keyframes: {
         fadeUp: {
-          '0%':   { opacity: '0', transform: 'translateY(40px)' },
+          '0%':   { opacity: '0', transform: 'translateY(30px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        scaleIn: {
-          '0%':   { opacity: '0', transform: 'scale(0.90)' },
-          '100%': { opacity: '1', transform: 'scale(1)' },
+        fadeIn: {
+          '0%':   { opacity: '0' },
+          '100%': { opacity: '1' },
         },
-        pulseGlow: {
-          '0%,100%': { boxShadow: '0 0 0 0 rgba(201,169,110,0.5)' },
-          '50%':     { boxShadow: '0 0 0 14px rgba(201,169,110,0)' },
+        scaleIn: {
+          '0%':   { opacity: '0', transform: 'scale(0.95)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
         },
         shimmer: {
           '0%':   { backgroundPosition: '-200% 0' },

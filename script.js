@@ -71,7 +71,7 @@ const catalogue = [
   },
   {
     id: 4,
-    name: 'The Lagos Cargo Set',
+    name: 'The Ibadan Cargo Set',
     category: 'baggy',
     label: 'Ankara Baggy Pants',
     gender: 'Men',
@@ -216,6 +216,15 @@ const grid     = document.getElementById('catalogue-grid');
 const empty    = document.getElementById('grid-empty');
 const catBtns  = document.querySelectorAll('[data-category]');
 
+// ── LAYOUT CLASSES ───────────────────────────────────────────
+function applyGridLayout() {
+  if (currentLayout === 'grid') {
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8';
+  } else {
+    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-y-24 gap-x-12';
+  }
+}
+
 // ── PLACEHOLDER COLORS per category ─────────────────────────
 const placeholderColors = {
   ankara:   ['#3B1F0A','#6B3A1F'],
@@ -241,6 +250,7 @@ function renderCatalogue(cat = activeCategory, gen = activeGender, resetPage = t
   const visibleList = list.slice(0, currentPage * itemsPerPage);
 
   grid.innerHTML = '';
+  applyGridLayout();
   updateWishlistCounts();
 
   const loadMoreContainer = document.getElementById('load-more-container');
@@ -277,7 +287,7 @@ function loadMoreItems() {
 // ── BUILD CARD ───────────────────────────────────────────────
 function buildCard(item, idx) {
   const card = document.createElement('div');
-  card.className = 'catalogue-card group cursor-pointer';
+  card.className = 'catalogue-card group cursor-pointer w-full';
   card.style.transitionDelay = `${idx * 0.06}s`;
   card.setAttribute('role', 'button');
   card.setAttribute('aria-label', `View ${item.name}`);
@@ -714,6 +724,36 @@ document.querySelectorAll('.gender-btn').forEach(btn => {
   });
 });
 
+// ── INITIALIZATION ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  // Setup scroll reveal observer
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  // Store observer globally so we can observe newly rendered catalogue items
+  window.revealObserver = observer;
+  
+  // Observe manually added reveal elements
+  document.querySelectorAll('.reveal-element').forEach(el => {
+    observer.observe(el);
+  });
+  
+  renderCatalogue();
+  syncOgTags();
+});
+
 // ── NAVBAR SCROLL EFFECT ─────────────────────────────────────
 window.addEventListener('scroll', () => {
   const nav = document.getElementById('navbar');
@@ -783,14 +823,14 @@ function openMeasurementGuide() {
 function setLayout(type) {
   currentLayout = type;
   const gridBtn = document.getElementById('layout-grid-btn');
-  const catBtn = document.getElementById('layout-cat-btn');
+  const catBtn  = document.getElementById('layout-cat-btn');
+
+  applyGridLayout(); // single source of truth for class names
 
   if (type === 'grid') {
-    grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-y-16 gap-x-8';
     gridBtn.classList.add('text-gold');
     catBtn.classList.remove('text-gold');
   } else {
-    grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-y-24 gap-x-12';
     catBtn.classList.add('text-gold');
     gridBtn.classList.remove('text-gold');
   }
